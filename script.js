@@ -125,11 +125,30 @@ const questions = [
   }
   
   function showScore() {
-    quizContainer.innerHTML = `
+    // Hide the quiz content and show score display
+    document.getElementById("quiz-content").style.display = "none";
+    document.getElementById("btn-container").style.display = "none";
+    
+    // Create score display
+    const scoreDisplay = document.createElement("div");
+    scoreDisplay.id = "score-display";
+    scoreDisplay.innerHTML = `
       <h2>Quiz Over!</h2>
       <p>Your Score: ${score} / ${questions.length}</p>
-      <button onclick="startQuiz()">Play Again</button>
+      <button id="play-again-btn">Play Again</button>
     `;
+    quizContainer.appendChild(scoreDisplay);
+
+    // Add event listener for the play again button
+    document.getElementById("play-again-btn").addEventListener("click", function() {
+      // Remove score display
+      scoreDisplay.remove();
+      // Show quiz content again
+      document.getElementById("quiz-content").style.display = "block";
+      document.getElementById("btn-container").style.display = "flex";
+      // Restart the quiz
+      startQuiz();
+    });
   }
   
   nextButton.addEventListener("click", () => {
